@@ -203,7 +203,7 @@ function IbadahPage({ go }) {
         <p>Panduan praktis ibadah umrah lengkap dengan doa</p>
       </div>
       <div className="pad stack">
-        <Card style={{ background: "linear-gradient(135deg, var(--accent-light), transparent)" }}>
+        <Card style={{ background: "linear-gradient(135deg, var(--accent-light), transparent), var(--surface)" }}>
           <div className="card-title" style={{ fontSize: 12 }}>Urutan Rukun Umrah</div>
           <div className="chips" style={{ justifyContent: "center", alignItems: "center" }}>
             {["Ihram & Niat", "Tawaf", "Sa'i", "Tahallul"].map((s, i) => (
@@ -266,7 +266,31 @@ function PersonalPage({ go, aktivasi }) {
             <PhIcon name="ph-seal-check" /> Aktif{aktivasi.nama ? ` atas nama ${aktivasi.nama}` : ""} · {aktivasi.kode}
           </p>
         )}
+        <SumberLisensi />
       </div>
     </div>
+  );
+}
+
+// ─── Sumber & lisensi (wajib untuk data berlisensi CC BY) ───
+const SUMBER = [
+  ["Murattal Al-Qur'an", "Syaikh Mishary Rasyid Alafasy", "EveryAyah.com", "https://everyayah.com"],
+  ["Waktu per kata ayat", "quran-align oleh Collin Fair · CC BY 4.0", "github.com/cpfair/quran-align", "https://github.com/cpfair/quran-align"],
+  ["Doa & dzikir", "Hisnul Muslim", "hisnmuslim.com", "https://www.hisnmuslim.com"],
+  ["Ikon", "Hugeicons · Phosphor Icons (MIT)", "hugeicons.com", "https://hugeicons.com"],
+];
+function SumberLisensi() {
+  return (
+    <details className="sumber-lisensi">
+      <summary><PhIcon name="ph-books" /> Sumber &amp; lisensi</summary>
+      <ul>
+        {SUMBER.map(([apa, siapa, situs, url]) => (
+          <li key={apa}>
+            <b>{apa}</b>
+            <span>{siapa} — <a href={url} target="_blank" rel="noopener noreferrer">{situs}</a></span>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

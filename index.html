@@ -22,11 +22,12 @@
     <script>
       // Terapkan tema tersimpan sebelum aplikasi tampil (mencegah layar berkedip).
       (function () {
+        var bar = { dark: "#0A0907", light: "#FAFAF8", haram: "#DCE4EC" };
         var t = "dark";
-        try { t = localStorage.getItem("umroh_tema") === "light" ? "light" : "dark"; } catch (e) {}
+        try { var s = localStorage.getItem("umroh_tema"); if (bar[s]) t = s; } catch (e) {}
         document.documentElement.setAttribute("data-theme", t);
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", t === "light" ? "#FAFAF8" : "#0A0907");
+        if (m) m.setAttribute("content", bar[t]);
       })();
     </script>
   </head>

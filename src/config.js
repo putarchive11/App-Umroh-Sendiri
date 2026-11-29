@@ -33,7 +33,7 @@ export const LAYANAN = [
     href: wa("Assalamu’alaikum, saya mau booking muthowif."),
   },
   {
-    icon: "ph-seal-check",
+    icon: "ph-identification-card",
     title: "Pesan Visa Umroh",
     desc: "Urus visa umroh via WhatsApp",
     href: wa("Assalamu’alaikum, saya mau pesan visa umroh."),
