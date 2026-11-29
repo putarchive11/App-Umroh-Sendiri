@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { APP_NAME, MAKS_PERANGKAT, NOMOR_WA, URL_BELI } from "./config";
 import { aktifkan } from "./aktivasi";
-import { PhIcon, TemaToggle } from "./ui";
+import { PhIcon } from "./ui";
 
 const waBantuan = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(
   "Assalamu’alaikum, saya butuh bantuan aktivasi aplikasi Kunci Umroh Mandiri."
@@ -48,7 +48,6 @@ export function AktivasiPage({ onAktif }) {
   return (
     <div className="app">
       <main className="aktivasi fade-up">
-        <TemaToggle />
         <img className="aktivasi-logo" src="/kabah.png" alt="" width="64" height="64" />
         <div className="aktivasi-merek">{APP_NAME}</div>
         <h1>Aktifkan Aplikasi</h1>

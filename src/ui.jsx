@@ -1,5 +1,4 @@
-import { cloneElement, useEffect, useRef, useState } from "react";
-import { useTema } from "./tema";
+import { useEffect, useRef, useState } from "react";
 import { HUGE } from "./ikonHaram";
 
 const svg = (children) => (
@@ -8,19 +7,17 @@ const svg = (children) => (
   </svg>
 );
 
-// Ikon garis Hugeicons untuk tema Cahaya Haram. Selalu ikut dirender, tetapi hanya
-// ditampilkan oleh CSS saat tema itu aktif, sehingga ganti tema tidak memicu render ulang.
+// Ikon garis Hugeicons (src/ikonHaram.js), satu-satunya set ikon aplikasi.
 function Huge({ k }) {
   return <svg className="hg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" dangerouslySetInnerHTML={{ __html: HUGE[k] }} />;
 }
-const dua = (el, k) => <>{cloneElement(el, { className: "ada-hg" })}<Huge k={k} /></>;
 
 export const Icon = {
-  home: dua(svg(<><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></>), "nav-home"),
-  book: dua(svg(<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></>), "nav-book"),
-  check: dua(svg(<><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></>), "nav-check"),
-  mosque: dua(svg(<><path d="M3 21h18" /><path d="M5 21v-8a7 7 0 0 1 14 0v8" /><path d="M12 3v3" /><path d="M10 21v-4a2 2 0 0 1 4 0v4" /></>), "nav-mosque"),
-  user: dua(svg(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>), "nav-user"),
+  home: <Huge k="nav-home" />,
+  book: <Huge k="nav-book" />,
+  check: <Huge k="nav-check" />,
+  mosque: <Huge k="nav-mosque" />,
+  user: <Huge k="nav-user" />,
   back: svg(<path d="M15 18l-6-6 6-6" />),
   chev: svg(<path d="M9 18l6-6-6-6" />),
   play: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>,
@@ -37,12 +34,10 @@ export function Card({ children, onClick, className = "", style }) {
   );
 }
 
-/** Ikon garis Phosphor. `name` berupa "ph-nama"; teks lain (mis. emoji) ditampilkan apa adanya. */
+/** Ikon aplikasi. `name` memakai nama Phosphor ("ph-nama") yang dipetakan ke Hugeicons di src/ikonHaram.js;
+ *  teks lain (mis. emoji) ditampilkan apa adanya. */
 export function PhIcon({ name }) {
-  if (typeof name === "string" && name.startsWith("ph-")) {
-    if (!HUGE[name]) return <i className={`ph ${name}`} aria-hidden="true" />;
-    return <><i className={`ph ${name} ada-hg`} aria-hidden="true" /><Huge k={name} /></>;
-  }
+  if (typeof name === "string" && name.startsWith("ph-")) return HUGE[name] ? <Huge k={name} /> : null;
   return name;
 }
 
@@ -281,52 +276,3 @@ export function InstallBanner() {
   );
 }
 
-// ── Tombol tema terang / gelap ────────────────────────────────
-export function TemaToggle() {
-  const [tema, setTema] = useTema();
-  const gelap = tema === "dark";
-  return (
-    <button
-      type="button"
-      className="tema-btn"
-      onClick={() => setTema(gelap ? "light" : "dark")}
-      aria-label={gelap ? "Ganti ke tampilan terang" : "Ganti ke tampilan gelap"}
-      title={gelap ? "Tampilan terang" : "Tampilan gelap"}
-    >
-      <span className="tema-ikon" aria-hidden="true">
-      <svg className="ikon-bulan" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
-      </svg>
-      <svg className="ikon-matahari" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
-      </svg>
-      </span>
-      <span className="tema-teks">
-        <small>Ketuk untuk ganti</small>
-        <b>{gelap ? "Mode Gelap" : "Mode Terang"}</b>
-      </span>
-    </button>
-  );
-}
-
-// Pilihan tema bergambar (halaman Saya)
-export function PilihanTema() {
-  const [tema, setTema] = useTema();
-  const opsi = [
-    { id: "dark", nama: "Kiswah Hitam", cls: "gelap" },
-    { id: "light", nama: "Ihram Putih", cls: "terang" },
-    { id: "haram", nama: "Cahaya Haram", cls: "haram" },
-  ];
-  return (
-    <div className="tema-pilihan" role="radiogroup" aria-label="Tampilan aplikasi">
-      {opsi.map((o) => (
-        <button key={o.id} type="button" role="radio" aria-checked={tema === o.id}
-          className={`tema-opsi ${tema === o.id ? "on" : ""}`} onClick={() => setTema(o.id)}>
-          <div className={`tema-contoh ${o.cls}`} />
-          <span>{o.nama}{tema === o.id && <PhIcon name="ph-check-circle" />}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
