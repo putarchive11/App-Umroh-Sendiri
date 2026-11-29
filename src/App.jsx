@@ -8,6 +8,7 @@ import { ChecklistView, TimelineView, ItineraryPlanner, ArahKiblat, RekomendasiP
 import { CatatanPribadi, OlehOlehList } from "./tools/personal";
 import { AktivasiPage, AdminPage } from "./Aktivasi";
 import { bacaAktivasi, cekUlang, hapusAktivasi } from "./aktivasi";
+import { namaDepan } from "./nama";
 
 // Daftar semua alat (sub-halaman)
 const SUBS = {
@@ -73,7 +74,7 @@ function AppUtama({ aktivasi }) {
   else if (tab === "tools") content = <ToolsPage go={go} />;
   else if (tab === "ibadah") content = <IbadahPage go={go} />;
   else if (tab === "me") content = <PersonalPage go={go} aktivasi={aktivasi} />;
-  else content = <HomePage go={go} />;
+  else content = <HomePage go={go} nama={namaDepan(aktivasi?.nama)} />;
 
   return (
     <div className="app">
@@ -105,7 +106,7 @@ const QUICK = [
   { icon: "ph-receipt", title: "Pengeluaran", desc: "Catat pengeluaran", sub: "pengeluaran" },
 ];
 
-function HomePage({ go }) {
+function HomePage({ go, nama }) {
   return (
     <div className="fade-up">
       <div className="hero">
@@ -116,8 +117,17 @@ function HomePage({ go }) {
             <div className="brand-sub">Panduan umroh mandiri</div>
           </div>
         </div>
-        <h1>Panduan Umroh Mandiri</h1>
-        <p>Panduan lengkap umrah mandiri dari nol — persiapan, ibadah, checklist, dan kalkulator biaya dalam satu aplikasi.</p>
+        {nama ? (
+          <>
+            <h1 className="sapaan"><span>Ahlan wa sahlan,</span> {nama}</h1>
+            <p>Setiap langkah menuju Baitullah bernilai ibadah. Kami temani dari persiapan hingga tahallul.</p>
+          </>
+        ) : (
+          <>
+            <h1>Panduan Umroh Mandiri</h1>
+            <p>Panduan lengkap umrah mandiri dari nol — persiapan, ibadah, checklist, dan kalkulator biaya dalam satu aplikasi.</p>
+          </>
+        )}
         <div className="kiswah-band" aria-hidden="true" />
       </div>
       <div className="talbiyah" role="button" tabIndex={0} onClick={() => go("niat")} onKeyDown={(e) => e.key === "Enter" && go("niat")}>

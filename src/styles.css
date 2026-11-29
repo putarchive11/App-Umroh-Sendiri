@@ -126,7 +126,9 @@
 :root :is(.hero h1, .page-head h2, .coming h3, .aktivasi h1) { font-weight: 800; letter-spacing: -.02em; color: #1f160d; }
 :root .hero { padding-bottom: 14px; }
 :root .hero h1 { font-size: 27px; line-height: 1.18; margin-top: 22px; text-shadow: 0 1px 14px rgba(255, 255, 255, .7); }
-:root .hero p { color: #3d3024; font-size: 13.5px; font-weight: 500; line-height: 1.6; max-width: 32ch; text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
+:root .hero h1.sapaan { font-size: 30px; line-height: 1.12; overflow-wrap: anywhere; }
+:root .hero h1.sapaan span { display: block; font-size: 17px; font-weight: 700; letter-spacing: 0; color: #8a6418; margin-bottom: 4px; }
+:root .hero p { font-family: "Marcellus", "Manrope", serif; color: #3d3024; font-size: 15.5px; font-weight: 400; line-height: 1.55; max-width: none; text-wrap: pretty; text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
 :root .brand-sub { color: #5a4a39; font-weight: 600; }
 :root .page-head h2 { font-size: 23px; text-shadow: 0 1px 14px rgba(255, 255, 255, .7); }
 :root .page-head p { color: #3d3024; font-weight: 500; text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
