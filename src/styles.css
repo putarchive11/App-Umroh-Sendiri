@@ -131,6 +131,128 @@
 :root[data-theme="light"] .compass { border-color: #121212; }
 :root[data-theme="light"] .compass .needle { background: linear-gradient(#121212, transparent); box-shadow: none; }
 :root[data-theme="light"] .kode-baru { background: #ffffff; }
+/* ═══════════════════════════════════════════════════════════════
+   TEMA "CAHAYA HARAM"
+   Terang dan berwarna: kartu kaca bening di atas ilustrasi Masjidil Haram
+   dan menara jam Makkah (public/latar-makkah.svg). Tiap ikon punya warnanya
+   sendiri lewat --c1 (terang) dan --c2 (pekat).
+   ═══════════════════════════════════════════════════════════════ */
+:root[data-theme="haram"] {
+  color-scheme: light;
+  --bg: #f4ede2;
+  --bg-2: #ece3d5;
+  --card: rgba(255, 255, 255, .7);
+  --card-2: rgba(120, 96, 60, .12);
+  --text: #2b1f14;
+  --muted: #7d6c59;
+  --accent: #b58a2a;
+  --accent-2: #c99a33;
+  --accent-light: rgba(201, 154, 51, .14);
+  --gold-hi: #8a6418;
+  --gold-deep: #8a6418;
+  --gold-line: rgba(255, 255, 255, .75);
+  --gold-line-strong: rgba(201, 154, 51, .55);
+  --gold-grad: linear-gradient(135deg, #e9c86a 0%, #c99a33 55%, #a97b20 100%);
+  --gold-grad-text: linear-gradient(#2b1f14, #2b1f14);
+  --on-gold: #ffffff;
+  --green: #1f8a5c;
+  --red: #d2463a;
+  --radius: 22px;
+  --shadow-card: 0 14px 32px -18px rgba(70, 52, 25, .35), inset 0 1px 0 rgba(255, 255, 255, .9);
+  --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --surface: rgba(255, 255, 255, .66);
+  --surface-deep: rgba(255, 255, 255, .55);
+  --surface-raised: rgba(255, 255, 255, .78);
+  --tile: linear-gradient(150deg, var(--c1, #ecc864), var(--c2, #c3952e));
+  --tile-fg: #ffffff;
+  --tile-border: rgba(255, 255, 255, .55);
+  --shadow-deep: rgba(70, 52, 25, .32);
+  --nav-bg: rgba(255, 252, 246, .86);
+  --nav-fade: rgba(244, 237, 226, 0);
+  --header-bg: rgba(248, 243, 235, .72);
+  --latin: #4e4031;
+  --placeholder: #b3a48f;
+  --warn-bg: rgba(255, 246, 222, .82);
+  --compass-bg: radial-gradient(circle, rgba(255, 255, 255, .9) 52%, rgba(240, 232, 218, .9) 100%);
+  --glow: rgba(255, 255, 255, 0);
+  --sheen: none;
+  --pattern: none;
+}
+/* Latar ilustrasi tetap di tempat saat digulir (pseudo-elemen fixed, aman di iPhone) */
+:root[data-theme="haram"] body { background: transparent; }
+:root[data-theme="haram"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(246, 240, 230, .16) 0%, rgba(246, 240, 230, .22) 45%, rgba(246, 240, 230, .3) 100%),
+    url("/latar-makkah.svg") center bottom / cover no-repeat,
+    #e9e2d6;
+}
+/* Kaca bening */
+:root[data-theme="haram"] :is(.card, .talbiyah, .bottom-nav .bar, .tema-btn, .icon-btn, .input, .chip, .tema-opsi, .install) {
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+}
+:root[data-theme="haram"] .card { border-color: rgba(255, 255, 255, .8); }
+:root[data-theme="haram"] .card.tap:hover { border-color: #ffffff; }
+/* Tipografi tebal membulat */
+:root[data-theme="haram"] :is(.hero h1, .page-head h2, .coming h3, .aktivasi h1) { font-weight: 800; letter-spacing: -.01em; }
+:root[data-theme="haram"] .hero h1 { font-size: 30px; line-height: 1.15; }
+:root[data-theme="haram"] .hero p { color: #5d4e3d; }
+:root[data-theme="haram"] .page-head h2 { font-size: 24px; }
+:root[data-theme="haram"] .subheader h2 { font-weight: 800; letter-spacing: 0; color: var(--text); font-size: 16px; }
+:root[data-theme="haram"] .brand-name { color: #8a6418; letter-spacing: .1em; }
+:root[data-theme="haram"] .section-label { color: var(--text); font-size: 15px; font-weight: 800; letter-spacing: 0; text-transform: none; margin-top: 18px; }
+:root[data-theme="haram"] .section-label::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: var(--gold-grad); }
+:root[data-theme="haram"] .section-label::after { display: none; }
+:root[data-theme="haram"] .card-title { color: #8a6418; }
+:root[data-theme="haram"] .arab { text-shadow: none; color: #7a5612; }
+:root[data-theme="haram"] .kiswah-band,
+:root[data-theme="haram"] .page-head::after { display: none; }
+:root[data-theme="haram"] .logo-img { filter: drop-shadow(0 6px 12px rgba(70, 52, 25, .3)); }
+/* Ikon berwarna: ubin membulat dengan kilau putih */
+:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico) {
+  background: linear-gradient(150deg, var(--c1, #ecc864), var(--c2, #c3952e));
+  border-color: var(--tile-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 0 rgba(0, 0, 0, .1), 0 10px 18px -8px var(--c2, #c3952e);
+}
+:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico)::after { background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, 0)); }
+:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico) .ph { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); }
+:root[data-theme="haram"] .quick .card:nth-child(6n+2) .ic,
+:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+2) .menu-icon { --c1: #6fd1b4; --c2: #2a9c7d; }
+:root[data-theme="haram"] .quick .card:nth-child(6n+3) .ic,
+:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+3) .menu-icon { --c1: #ff9f86; --c2: #e0583f; }
+:root[data-theme="haram"] .quick .card:nth-child(6n+4) .ic,
+:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+4) .menu-icon { --c1: #7fb4f2; --c2: #3b78d1; }
+:root[data-theme="haram"] .quick .card:nth-child(6n+5) .ic,
+:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+5) .menu-icon { --c1: #b69cf0; --c2: #7655cf; }
+:root[data-theme="haram"] .quick .card:nth-child(6n) .ic,
+:root[data-theme="haram"] .stack > .menu-card:nth-child(6n) .menu-icon { --c1: #8fd46e; --c2: #4c9c2c; }
+:root[data-theme="haram"] .chev { color: #b9a88f; }
+/* Kartu talbiyah: kaca terang berbingkai emas */
+:root[data-theme="haram"] .talbiyah {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .82), rgba(255, 250, 238, .62));
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(201, 154, 51, .35), 0 24px 40px -22px rgba(70, 52, 25, .45);
+}
+:root[data-theme="haram"] .talbiyah .arab { color: #7a5612; }
+:root[data-theme="haram"] .talbiyah-sub { color: #7d6c59; }
+:root[data-theme="haram"] .talbiyah-cta { color: #ffffff; background: var(--gold-grad); width: max-content; margin: 12px auto 0; padding: 7px 14px; border-radius: 12px; letter-spacing: .08em; box-shadow: 0 8px 16px -8px rgba(169, 123, 32, .8); }
+/* Tombol, chip, navigasi */
+:root[data-theme="haram"] .btn { box-shadow: 0 10px 18px -10px rgba(169, 123, 32, .7), inset 0 1px 0 rgba(255, 255, 255, .4); }
+:root[data-theme="haram"] .btn.ghost { box-shadow: 0 6px 14px -10px rgba(70, 52, 25, .4); border-color: rgba(255, 255, 255, .85); }
+:root[data-theme="haram"] .chip.on { color: #ffffff; }
+:root[data-theme="haram"] .progress > div { box-shadow: none; }
+:root[data-theme="haram"] .bottom-nav button { color: #8d7d68; }
+:root[data-theme="haram"] .bottom-nav button.on { background: rgba(233, 200, 106, .28); color: #8a6418; }
+:root[data-theme="haram"] .bottom-nav button.on svg { filter: none; }
+:root[data-theme="haram"] .tema-btn { box-shadow: 0 8px 18px -10px rgba(70, 52, 25, .35); border-color: rgba(255, 255, 255, .85); }
+:root[data-theme="haram"] .tema-teks b { color: #8a6418; }
+:root[data-theme="haram"] .tema-teks small { color: #8d7d68; }
+:root[data-theme="haram"] .compass { border-color: #c99a33; }
+:root[data-theme="haram"] .compass .needle { box-shadow: none; }
+:root[data-theme="haram"] .tip { background: rgba(31, 138, 92, .08); }
+:root[data-theme="haram"] ::selection { background: rgba(201, 154, 51, .3); color: #2b1f14; }
+:root[data-theme="haram"] .tema-btn svg.ikon-bulan { transform: rotate(90deg) scale(.4); opacity: 0; }
+:root[data-theme="haram"] .tema-btn svg.ikon-matahari { transform: none; opacity: 1; }
 html, body { transition: background-color .3s ease; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -506,10 +628,10 @@ a { color: inherit; }
 .aktivasi .tema-btn { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; }
 
 /* Pilihan tema di halaman Saya */
-.tema-pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tema-pilihan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .tema-opsi {
-  border-radius: 16px; padding: 10px; border: 1.5px solid var(--card-2); background: var(--surface-deep);
-  color: var(--text); font-size: 12px; font-weight: 700; display: flex; flex-direction: column; gap: 8px; align-items: stretch; text-align: left;
+  border-radius: 14px; padding: 8px; border: 1.5px solid var(--card-2); background: var(--surface-deep);
+  color: var(--text); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; gap: 8px; align-items: stretch; text-align: left;
 }
 .tema-opsi.on { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-light); }
 .tema-contoh { height: 54px; border-radius: 11px; position: relative; overflow: hidden; border: 1px solid rgba(184, 146, 62, .45); }
@@ -520,3 +642,6 @@ a { color: inherit; }
 .tema-contoh::before { content: ""; position: absolute; left: 10px; top: 12px; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(150deg, #2c251a, #0c0a07); border: 1px solid #b8923e; }
 .tema-contoh::after { content: ""; position: absolute; left: 44px; right: 12px; top: 18px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #dcb862, #a97f2c); box-shadow: 0 10px 0 -1px rgba(184, 146, 62, .45); }
 .tema-opsi span { display: flex; align-items: center; justify-content: space-between; }
+.tema-contoh.haram { background: linear-gradient(180deg, rgba(246, 240, 230, .1), rgba(246, 240, 230, .45)), url("/latar-makkah.svg") center 78% / cover, #e9e2d6; border-color: rgba(201, 154, 51, .5); }
+.tema-contoh.haram::before { background: linear-gradient(150deg, #6fd1b4, #2a9c7d); border-color: rgba(255, 255, 255, .7); }
+.tema-contoh.haram::after { background: rgba(255, 255, 255, .85); box-shadow: 0 10px 0 -1px rgba(255, 255, 255, .6); }

@@ -235,7 +235,7 @@ export function InstallBanner() {
 // ── Tombol tema terang / gelap ────────────────────────────────
 export function TemaToggle() {
   const [tema, setTema] = useTema();
-  const gelap = tema !== "light";
+  const gelap = tema === "dark";
   return (
     <button
       type="button"
@@ -267,6 +267,7 @@ export function PilihanTema() {
   const opsi = [
     { id: "dark", nama: "Kiswah Hitam", cls: "gelap" },
     { id: "light", nama: "Ihram Putih", cls: "terang" },
+    { id: "haram", nama: "Cahaya Haram", cls: "haram" },
   ];
   return (
     <div className="tema-pilihan" role="radiogroup" aria-label="Tampilan aplikasi">

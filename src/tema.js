@@ -1,21 +1,24 @@
-// Tema tampilan: "dark" (Kiswah Hitam) atau "light" (Ihram Putih).
+// Tema tampilan: "dark" (Kiswah Hitam), "light" (Ihram Putih),
+// atau "haram" (Cahaya Haram — terang berwarna, latar ilustrasi Makkah).
 // Pilihan disimpan di perangkat. Skrip kecil di index.html sudah menerapkannya
 // sebelum aplikasi dimuat, jadi layar tidak berkedip saat dibuka.
 import { useEffect, useState } from "react";
 
 const KUNCI = "umroh_tema";
-const WARNA_BAR = { dark: "#0A0907", light: "#FAFAF8" };
+const WARNA_BAR = { dark: "#0A0907", light: "#FAFAF8", haram: "#DCE4EC" };
+export const DAFTAR_TEMA = Object.keys(WARNA_BAR);
 
 export function bacaTema() {
   try {
     const t = localStorage.getItem(KUNCI);
-    return t === "light" || t === "dark" ? t : "dark";
+    return DAFTAR_TEMA.includes(t) ? t : "dark";
   } catch {
     return "dark";
   }
 }
 
 export function terapkanTema(t) {
+  if (!DAFTAR_TEMA.includes(t)) t = "dark";
   document.documentElement.dataset.theme = t;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", WARNA_BAR[t]);
