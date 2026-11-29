@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { cloneElement, useEffect, useRef, useState } from "react";
 import { useTema } from "./tema";
+import { HUGE } from "./ikonHaram";
 
 const svg = (children) => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -7,12 +8,19 @@ const svg = (children) => (
   </svg>
 );
 
+// Ikon garis Hugeicons untuk tema Cahaya Haram. Selalu ikut dirender, tetapi hanya
+// ditampilkan oleh CSS saat tema itu aktif, sehingga ganti tema tidak memicu render ulang.
+function Huge({ k }) {
+  return <svg className="hg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" dangerouslySetInnerHTML={{ __html: HUGE[k] }} />;
+}
+const dua = (el, k) => <>{cloneElement(el, { className: "ada-hg" })}<Huge k={k} /></>;
+
 export const Icon = {
-  home: svg(<><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></>),
-  book: svg(<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></>),
-  check: svg(<><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></>),
-  mosque: svg(<><path d="M3 21h18" /><path d="M5 21v-8a7 7 0 0 1 14 0v8" /><path d="M12 3v3" /><path d="M10 21v-4a2 2 0 0 1 4 0v4" /></>),
-  user: svg(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>),
+  home: dua(svg(<><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></>), "nav-home"),
+  book: dua(svg(<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></>), "nav-book"),
+  check: dua(svg(<><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></>), "nav-check"),
+  mosque: dua(svg(<><path d="M3 21h18" /><path d="M5 21v-8a7 7 0 0 1 14 0v8" /><path d="M12 3v3" /><path d="M10 21v-4a2 2 0 0 1 4 0v4" /></>), "nav-mosque"),
+  user: dua(svg(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>), "nav-user"),
   back: svg(<path d="M15 18l-6-6 6-6" />),
   chev: svg(<path d="M9 18l6-6-6-6" />),
   play: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>,
@@ -31,7 +39,10 @@ export function Card({ children, onClick, className = "", style }) {
 
 /** Ikon garis Phosphor. `name` berupa "ph-nama"; teks lain (mis. emoji) ditampilkan apa adanya. */
 export function PhIcon({ name }) {
-  if (typeof name === "string" && name.startsWith("ph-")) return <i className={`ph ${name}`} aria-hidden="true" />;
+  if (typeof name === "string" && name.startsWith("ph-")) {
+    if (!HUGE[name]) return <i className={`ph ${name}`} aria-hidden="true" />;
+    return <><i className={`ph ${name} ada-hg`} aria-hidden="true" /><Huge k={name} /></>;
+  }
   return name;
 }
 
@@ -96,13 +107,18 @@ let stopCurrent = null;
 const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 
 export function AudioPlayer({ audio }) {
-  const list = Array.isArray(audio.src) ? audio.src : [audio.src];
+  // Tiap item: URL biasa, atau { src, mulai, selesai } (detik) untuk memutar sebagian ayat saja.
+  const list = (Array.isArray(audio.src) ? audio.src : [audio.src]).map((x) =>
+    typeof x === "string" ? { src: x, mulai: 0, selesai: null } : { mulai: 0, selesai: null, ...x });
   const ref = useRef(null);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [t, setT] = useState({ cur: 0, dur: 0 });
+  const item = list[idx];
+  // Media fragment (#t=) membuat browser langsung mulai di kata pertama doa.
+  const srcItem = item.mulai ? `${item.src}#t=${item.mulai}` : item.src;
 
   const stop = () => {
     const a = ref.current;
@@ -120,15 +136,9 @@ export function AudioPlayer({ audio }) {
     ref.current && ref.current.play().catch(() => { setError(true); setPlaying(false); });
   }, [idx]);
 
-  const toggle = () => {
-    const a = ref.current;
-    if (!a) return;
-    if (playing) { stop(); return; }
-    if (stopCurrent && stopCurrent !== stop) stopCurrent();
-    stopCurrent = stop;
-    setError(false);
-    setLoading(true);
-    a.play().then(() => setPlaying(true)).catch(() => { setError(true); setPlaying(false); }).finally(() => setLoading(false));
+  const hitung = (a) => {
+    const akhir = item.selesai ?? (a.duration || 0);
+    setT({ cur: Math.max(0, a.currentTime - item.mulai), dur: Math.max(0, akhir - item.mulai) });
   };
 
   const onEnded = () => {
@@ -138,26 +148,65 @@ export function AudioPlayer({ audio }) {
     } else {
       setPlaying(false);
       setIdx(0);
-      setT({ cur: 0, dur: t.dur });
+      setT((x) => ({ cur: 0, dur: x.dur }));
     }
+  };
+
+  // Berhenti tepat di akhir kata terakhir doa (dicek tiap frame, lebih presisi dari timeupdate).
+  const selesaiRef = useRef(false);
+  useEffect(() => {
+    if (!playing || item.selesai == null) return;
+    selesaiRef.current = false;
+    let id;
+    const cek = () => {
+      const a = ref.current;
+      if (a && a.currentTime >= item.selesai && !selesaiRef.current) {
+        selesaiRef.current = true;
+        a.pause();
+        onEnded();
+        return;
+      }
+      id = requestAnimationFrame(cek);
+    };
+    id = requestAnimationFrame(cek);
+    return () => cancelAnimationFrame(id);
+  }, [playing, idx]); // eslint-disable-line
+
+  const toggle = () => {
+    const a = ref.current;
+    if (!a) return;
+    if (playing) { stop(); return; }
+    if (stopCurrent && stopCurrent !== stop) stopCurrent();
+    stopCurrent = stop;
+    // Putar ulang dari kata pertama doa bila sudah lewat batasnya
+    if (a.readyState > 0 && (a.currentTime < item.mulai || (item.selesai != null && a.currentTime >= item.selesai - 0.05))) {
+      a.currentTime = item.mulai;
+    }
+    setError(false);
+    setLoading(true);
+    a.play().then(() => setPlaying(true)).catch(() => { setError(true); setPlaying(false); }).finally(() => setLoading(false));
   };
 
   const seek = (e) => {
     const a = ref.current;
-    if (!a || !a.duration) return;
+    if (!a || !t.dur) return;
     const r = e.currentTarget.getBoundingClientRect();
-    a.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * a.duration;
+    a.currentTime = item.mulai + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * t.dur;
   };
 
-  const pct = t.dur ? (t.cur / t.dur) * 100 : 0;
+  const pct = t.dur ? Math.min(100, (t.cur / t.dur) * 100) : 0;
   return (
     <div className="audio">
       <audio
         ref={ref}
-        src={list[idx]}
+        src={srcItem}
         preload="none"
-        onTimeUpdate={(e) => setT({ cur: e.currentTarget.currentTime, dur: e.currentTarget.duration || 0 })}
-        onLoadedMetadata={(e) => setT({ cur: 0, dur: e.currentTarget.duration || 0 })}
+        onTimeUpdate={(e) => hitung(e.currentTarget)}
+        onLoadedMetadata={(e) => {
+          const a = e.currentTarget;
+          if (item.mulai && a.currentTime < item.mulai) a.currentTime = item.mulai;
+          hitung(a);
+        }}
         onWaiting={() => setLoading(true)}
         onPlaying={() => setLoading(false)}
         onEnded={onEnded}
@@ -275,7 +324,7 @@ export function PilihanTema() {
         <button key={o.id} type="button" role="radio" aria-checked={tema === o.id}
           className={`tema-opsi ${tema === o.id ? "on" : ""}`} onClick={() => setTema(o.id)}>
           <div className={`tema-contoh ${o.cls}`} />
-          <span>{o.nama}{tema === o.id && <i className="ph ph-check-circle" aria-hidden="true" />}</span>
+          <span>{o.nama}{tema === o.id && <PhIcon name="ph-check-circle" />}</span>
         </button>
       ))}
     </div>

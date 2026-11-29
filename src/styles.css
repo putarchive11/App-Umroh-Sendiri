@@ -133,18 +133,18 @@
 :root[data-theme="light"] .kode-baru { background: #ffffff; }
 /* ═══════════════════════════════════════════════════════════════
    TEMA "CAHAYA HARAM"
-   Terang dan berwarna: kartu kaca bening di atas ilustrasi Masjidil Haram
-   dan menara jam Makkah (public/latar-makkah.svg). Tiap ikon punya warnanya
+   Terang dan berwarna: kartu kaca bening di atas foto Ka'bah dan menara jam
+   Makkah (public/latar-makkah.jpg). Tiap ikon punya warnanya
    sendiri lewat --c1 (terang) dan --c2 (pekat).
    ═══════════════════════════════════════════════════════════════ */
 :root[data-theme="haram"] {
   color-scheme: light;
   --bg: #f4ede2;
   --bg-2: #ece3d5;
-  --card: rgba(255, 255, 255, .7);
+  --card: rgba(255, 255, 255, .86);
   --card-2: rgba(120, 96, 60, .12);
   --text: #2b1f14;
-  --muted: #7d6c59;
+  --muted: #6b5a47;
   --accent: #b58a2a;
   --accent-2: #c99a33;
   --accent-light: rgba(201, 154, 51, .14);
@@ -160,8 +160,8 @@
   --radius: 22px;
   --shadow-card: 0 14px 32px -18px rgba(70, 52, 25, .35), inset 0 1px 0 rgba(255, 255, 255, .9);
   --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
-  --surface: rgba(255, 255, 255, .66);
-  --surface-deep: rgba(255, 255, 255, .55);
+  --surface: rgba(255, 255, 255, .86);
+  --surface-deep: rgba(255, 255, 255, .72);
   --surface-raised: rgba(255, 255, 255, .78);
   --tile: linear-gradient(150deg, var(--c1, #ecc864), var(--c2, #c3952e));
   --tile-fg: #ffffff;
@@ -181,11 +181,12 @@
 /* Latar ilustrasi tetap di tempat saat digulir (pseudo-elemen fixed, aman di iPhone) */
 :root[data-theme="haram"] body { background: transparent; }
 :root[data-theme="haram"] body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; inset: -14px; z-index: -1; pointer-events: none;
+  filter: blur(1.4px) saturate(.82);
   background:
-    linear-gradient(180deg, rgba(246, 240, 230, .16) 0%, rgba(246, 240, 230, .22) 45%, rgba(246, 240, 230, .3) 100%),
-    url("/latar-makkah.svg") center bottom / cover no-repeat,
-    #e9e2d6;
+    linear-gradient(180deg, rgba(250, 247, 241, .9) 0%, rgba(250, 247, 241, .62) 24%, rgba(250, 247, 241, .4) 46%, rgba(250, 247, 241, .42) 72%, rgba(250, 247, 241, .58) 100%),
+    url("/latar-makkah.jpg") center 40% / cover no-repeat,
+    #d9d6cf;
 }
 /* Kaca bening */
 :root[data-theme="haram"] :is(.card, .talbiyah, .bottom-nav .bar, .tema-btn, .icon-btn, .input, .chip, .tema-opsi, .install) {
@@ -193,39 +194,66 @@
 }
 :root[data-theme="haram"] .card { border-color: rgba(255, 255, 255, .8); }
 :root[data-theme="haram"] .card.tap:hover { border-color: #ffffff; }
-/* Tipografi tebal membulat */
-:root[data-theme="haram"] :is(.hero h1, .page-head h2, .coming h3, .aktivasi h1) { font-weight: 800; letter-spacing: -.01em; }
-:root[data-theme="haram"] .hero h1 { font-size: 30px; line-height: 1.15; }
-:root[data-theme="haram"] .hero p { color: #5d4e3d; }
-:root[data-theme="haram"] .page-head h2 { font-size: 24px; }
-:root[data-theme="haram"] .subheader h2 { font-weight: 800; letter-spacing: 0; color: var(--text); font-size: 16px; }
+/* Tipografi: tebal, rapat, mudah dibaca di atas foto */
+:root[data-theme="haram"] :is(.hero h1, .page-head h2, .coming h3, .aktivasi h1) { font-weight: 800; letter-spacing: -.02em; color: #1f160d; }
+:root[data-theme="haram"] .hero { padding-bottom: 14px; }
+:root[data-theme="haram"] .hero h1 { font-size: 27px; line-height: 1.18; margin-top: 22px; text-shadow: 0 1px 14px rgba(255, 255, 255, .7); }
+:root[data-theme="haram"] .hero p { color: #3d3024; font-size: 13.5px; font-weight: 500; line-height: 1.6; max-width: 32ch; text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
+:root[data-theme="haram"] .brand-sub { color: #5a4a39; font-weight: 600; }
+:root[data-theme="haram"] .page-head h2 { font-size: 23px; text-shadow: 0 1px 14px rgba(255, 255, 255, .7); }
+:root[data-theme="haram"] .page-head p { color: #3d3024; font-weight: 500; text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
+:root[data-theme="haram"] .subheader h2 { font-weight: 800; letter-spacing: -.01em; color: var(--text); font-size: 16px; }
 :root[data-theme="haram"] .brand-name { color: #8a6418; letter-spacing: .1em; }
-:root[data-theme="haram"] .section-label { color: var(--text); font-size: 15px; font-weight: 800; letter-spacing: 0; text-transform: none; margin-top: 18px; }
-:root[data-theme="haram"] .section-label::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: var(--gold-grad); }
+:root[data-theme="haram"] .section-label {
+  color: #2b1f14; font-size: 13px; font-weight: 800; letter-spacing: .01em; text-transform: none;
+  margin: 16px 0 0; width: max-content; padding: 7px 14px 7px 10px; border-radius: 12px;
+  background: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 8px 18px -12px rgba(40, 30, 15, .45);
+}
+:root[data-theme="haram"] .section-label::before { content: ""; width: 4px; height: 15px; border-radius: 4px; background: var(--gold-grad); }
 :root[data-theme="haram"] .section-label::after { display: none; }
+:root[data-theme="haram"] .menu-title { font-weight: 700; }
+:root[data-theme="haram"] .quick .t { font-weight: 800; }
+:root[data-theme="haram"] .pad > p.xs.muted {
+  color: #3d3024; font-weight: 600; width: max-content; max-width: 100%; margin-left: auto; margin-right: auto;
+  padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
 :root[data-theme="haram"] .card-title { color: #8a6418; }
 :root[data-theme="haram"] .arab { text-shadow: none; color: #7a5612; }
 :root[data-theme="haram"] .kiswah-band,
 :root[data-theme="haram"] .page-head::after { display: none; }
 :root[data-theme="haram"] .logo-img { filter: drop-shadow(0 6px 12px rgba(70, 52, 25, .3)); }
-/* Ikon berwarna: ubin membulat dengan kilau putih */
+/* Ikon "Garis Emas": ikon garis Hugeicons (src/ikonHaram.js) berwarna emas, di dalam
+   lingkaran putih gading berbingkai emas logam bergradasi + cincin dalam yang tipis. */
+.hg { display: none; }
+:root[data-theme="haram"] .ada-hg { display: none !important; }
+:root[data-theme="haram"] .hg { display: inline-block; width: 1.08em; height: 1.08em; vertical-align: -.17em; flex-shrink: 0; }
 :root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico) {
-  background: linear-gradient(150deg, var(--c1, #ecc864), var(--c2, #c3952e));
-  border-color: var(--tile-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 0 rgba(0, 0, 0, .1), 0 10px 18px -8px var(--c2, #c3952e);
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(100% 100% at 50% 0%, #ffffff 0%, #fffaf0 55%, #f8eed8 100%) padding-box,
+    linear-gradient(145deg, #f8e3a3 0%, #d4a945 30%, #9c7425 55%, #e6c46e 78%, #b8892a 100%) border-box;
+  color: #9a7424;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, .95),
+    inset 0 0 0 3.6px rgba(201, 154, 51, .32),
+    0 10px 18px -12px rgba(120, 90, 30, .7),
+    0 2px 4px -2px rgba(120, 90, 30, .25);
 }
-:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico)::after { background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, 0)); }
-:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico) .ph { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); }
-:root[data-theme="haram"] .quick .card:nth-child(6n+2) .ic,
-:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+2) .menu-icon { --c1: #6fd1b4; --c2: #2a9c7d; }
-:root[data-theme="haram"] .quick .card:nth-child(6n+3) .ic,
-:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+3) .menu-icon { --c1: #ff9f86; --c2: #e0583f; }
-:root[data-theme="haram"] .quick .card:nth-child(6n+4) .ic,
-:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+4) .menu-icon { --c1: #7fb4f2; --c2: #3b78d1; }
-:root[data-theme="haram"] .quick .card:nth-child(6n+5) .ic,
-:root[data-theme="haram"] .stack > .menu-card:nth-child(6n+5) .menu-icon { --c1: #b69cf0; --c2: #7655cf; }
-:root[data-theme="haram"] .quick .card:nth-child(6n) .ic,
-:root[data-theme="haram"] .stack > .menu-card:nth-child(6n) .menu-icon { --c1: #8fd46e; --c2: #4c9c2c; }
+:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico)::after { display: none; }
+:root[data-theme="haram"] :is(.menu-icon, .quick .ic, .head-ico, .coming .e, .admin-ico) .hg {
+  width: 1.12em; height: 1.12em;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .9));
+}
+:root[data-theme="haram"] .quick .ic { font-size: 24px; }
+:root[data-theme="haram"] .menu-icon { font-size: 23px; }
+:root[data-theme="haram"] .card.tap:active :is(.menu-icon, .ic) { transform: scale(.94); transition: transform .12s ease; }
+/* Navigasi bawah pakai ikon yang sama */
+:root[data-theme="haram"] .bottom-nav .hg { width: 23px; height: 23px; vertical-align: 0; }
+:root[data-theme="haram"] .bottom-nav button.on .hg { color: #9a7424; }
 :root[data-theme="haram"] .chev { color: #b9a88f; }
 /* Kartu talbiyah: kaca terang berbingkai emas */
 :root[data-theme="haram"] .talbiyah {
@@ -642,6 +670,22 @@ a { color: inherit; }
 .tema-contoh::before { content: ""; position: absolute; left: 10px; top: 12px; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(150deg, #2c251a, #0c0a07); border: 1px solid #b8923e; }
 .tema-contoh::after { content: ""; position: absolute; left: 44px; right: 12px; top: 18px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #dcb862, #a97f2c); box-shadow: 0 10px 0 -1px rgba(184, 146, 62, .45); }
 .tema-opsi span { display: flex; align-items: center; justify-content: space-between; }
-.tema-contoh.haram { background: linear-gradient(180deg, rgba(246, 240, 230, .1), rgba(246, 240, 230, .45)), url("/latar-makkah.svg") center 78% / cover, #e9e2d6; border-color: rgba(201, 154, 51, .5); }
-.tema-contoh.haram::before { background: linear-gradient(150deg, #6fd1b4, #2a9c7d); border-color: rgba(255, 255, 255, .7); }
+.tema-contoh.haram { background: linear-gradient(180deg, rgba(246, 240, 230, .1), rgba(246, 240, 230, .45)), url("/latar-makkah.jpg") center 45% / cover, #c9ced3; border-color: rgba(201, 154, 51, .5); }
+.tema-contoh.haram::before { border-radius: 50%; background: radial-gradient(#fff, #f8eed8) padding-box, linear-gradient(145deg, #f8e3a3, #9c7425 55%, #e6c46e) border-box; border: 1.5px solid transparent; }
 .tema-contoh.haram::after { background: rgba(255, 255, 255, .85); box-shadow: 0 10px 0 -1px rgba(255, 255, 255, .6); }
+
+/* Sumber & lisensi (halaman Saya) */
+.sumber-lisensi { margin: 4px auto 0; width: 100%; font-size: 11.5px; color: var(--muted); }
+.sumber-lisensi summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-weight: 700; padding: 8px 12px; width: max-content; margin: 0 auto; border-radius: 10px;
+}
+.sumber-lisensi summary::-webkit-details-marker { display: none; }
+.sumber-lisensi summary::after { content: "▾"; font-size: 10px; transition: transform .2s; }
+.sumber-lisensi[open] summary::after { transform: rotate(180deg); }
+.sumber-lisensi ul { list-style: none; margin-top: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface-deep); border: 1px solid var(--gold-line); display: grid; gap: 8px; }
+.sumber-lisensi li { display: flex; flex-direction: column; gap: 1px; line-height: 1.45; }
+.sumber-lisensi li b { color: var(--text); font-size: 11.5px; }
+.sumber-lisensi a { color: var(--accent); text-decoration: none; }
+:root[data-theme="haram"] .sumber-lisensi summary { background: rgba(255, 255, 255, .78); color: #3d3024; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+:root[data-theme="haram"] .sumber-lisensi ul { background: rgba(255, 255, 255, .86); border-color: rgba(255, 255, 255, .95); color: #5d4e3d; }
